@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef, useState } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import styles from './LoopVideoBand.module.css';
 
@@ -14,16 +15,32 @@ const ALT =
 
 export default function LoopVideoBand() {
   const reduced = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  /* Auto-playing motion needs a way to stop it (WCAG 2.2.2). */
+  const toggle = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setPaused(false);
+    } else {
+      v.pause();
+      setPaused(true);
+    }
+  };
 
   return (
     <section data-band="dark" aria-labelledby="loop-video-heading" className={styles.band}>
       <div className={styles.inner}>
-        <div className={styles.media}>
+        <div className={`${styles.media} ${styles.mediaWrap}`}>
           {reduced ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className={styles.frame} src={POSTER} alt={ALT} loading="lazy" width={720} height={1280} />
           ) : (
             <video
+              ref={videoRef}
               className={styles.frame}
               src={VIDEO}
               poster={POSTER}
@@ -36,6 +53,16 @@ export default function LoopVideoBand() {
               height={1280}
               aria-label={ALT}
             />
+          )}
+          {!reduced && (
+            <button
+              type="button"
+              className={styles.pause}
+              onClick={toggle}
+              aria-label={paused ? 'Play the film' : 'Pause the film'}
+            >
+              {paused ? 'Play' : 'Pause'}
+            </button>
           )}
         </div>
         <div className={styles.copy}>

@@ -68,9 +68,50 @@
   text-decoration: none;
 }
 
+.cta:link,
+.cta:visited,
+.cta:hover,
+.cta:focus-visible {
+  color: var(--ao-void);
+  text-decoration: none;
+}
+
 .cta:hover,
 .cta:focus-visible {
   filter: brightness(1.08);
+}
+
+/* Pause control: sits on the film, bottom right, large enough to tap. */
+.mediaWrap {
+  position: relative;
+}
+
+.pause {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--ao-t0) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ao-void) 78%, transparent);
+  color: var(--ao-t0);
+  font-family: var(--ao-f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pause:hover,
+.pause:focus-visible {
+  border-color: var(--ao-orbit);
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--ao-t0);
+  outline-offset: 2px;
 }
 
 .cta:focus-visible {
