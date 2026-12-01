@@ -3,6 +3,7 @@ import { crudeTreatingCopy } from './crude-treating';
 import { realEstateCopy } from './real-estate';
 import { trackYourJobsIn3dCopy } from './track-your-jobs-in-3d';
 import { oilfieldSpillCopy } from './oilfield-spill-response';
+import { medtechCopy } from './medtech';
 import { IGNITION_IMG, IGNITION_SPILL } from '@/lib/ignition';
 
 /*
@@ -60,6 +61,11 @@ const REAL_ESTATE_ASSET = '/videos/showcase/real-estate-card-82f19ba9';
 /* Track your jobs in 3D: a caption-free clip of the live build-it show (?t=62, every page element hidden but the
    scene canvas), captured 2026-10-13; the hex is the sha-256 prefix of the show's served HTML. */
 const JOBS_3D_ASSET = '/videos/showcase/track-your-jobs-in-3d-card-dcd40d13';
+
+/* Life sciences and MedTech (Brandon, 2026-12-01): a silent 11 s loop of the static demo at public/demos/medtech
+   (fictional company, demo data), captured with a scripted browser walk: approve two drafts, route a complaint, draft a
+   check-in. The hex is the sha-256 prefix of the served demo HTML. */
+const MEDTECH_ASSET = '/videos/showcase/medtech-card-f38a9370';
 
 const ALL_TILES: ShowcaseTile[] = [
   {
@@ -154,6 +160,23 @@ const ALL_TILES: ShowcaseTile[] = [
     // Josh, 2026-10-16: the structure in this use case is real and built; the name is removed.
     // The show's events, change orders, punch items and budget figures are still simulated, so the label says so.
     demoLabel: 'Names removed · Demo figures',
+  },
+  {
+    id: medtechCopy.slug,
+    stage: 'run', // written for review: support, reorders and quality intake are operations
+    kick: medtechCopy.eyebrow,
+    title: medtechCopy.headline,
+    // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `what` lines.
+    in: 'Physician questions, reorders and the odd complaint, by text, call and email.',
+    // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `orbit` lines.
+    agent: 'Answers from your approved documents, drafts each order and routes complaints to Quality with the time it heard them.',
+    you: medtechCopy.closing, // verbatim: "Supervised by you."
+    ctaLabel: 'See MedTech →', // written for review, same pattern as "See Trucking →"
+    href: `/use-cases/${medtechCopy.slug}`,
+    video: `${MEDTECH_ASSET}.mp4`,
+    poster: `${MEDTECH_ASSET}-960.webp`,
+    posterSmall: `${MEDTECH_ASSET}-640.webp`,
+    demoLabel: 'Demo data',
   },
 ];
 
