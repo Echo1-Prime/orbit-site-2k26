@@ -31,9 +31,14 @@ export default function CaseStudiesPage() {
             <h2 style={{ margin: '0 0 0.75rem', fontFamily: 'var(--e1-font-display)', fontSize: 'clamp(1.5rem, 3.4vw, 2.1rem)', fontWeight: 700, color: 'var(--e1-white)' }}>
               See where this fits your business.
             </h2>
-            <Link href="/contact?src=case-studies&cta=band" className="btn btn--primary">
-              Contact Sales
-            </Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              <Link href="/contact?src=case-studies&cta=band" className="btn btn--primary">
+                Contact Sales
+              </Link>
+              <Link href="/industries" className="btn btn--ghost">
+                See every industry
+              </Link>
+            </div>
           </div>
         </div>
       </main>
