@@ -49,6 +49,8 @@ export interface ShowcaseTile {
   demoLabel: string;
   /** Hidden until further notice (Josh): kept in this file, left out of showcaseTiles. Remove the flag to show it again. */
   hidden?: boolean;
+  /** Left off the home page preview rotation only; still shown on /case-studies and reachable by its own URL. */
+  homeHidden?: boolean;
 }
 
 const TRUCKING_ASSET = '/videos/showcase/trucking-card-fd8dec6c';
@@ -177,8 +179,12 @@ const ALL_TILES: ShowcaseTile[] = [
     poster: `${MEDTECH_ASSET}-960.webp`,
     posterSmall: `${MEDTECH_ASSET}-640.webp`,
     demoLabel: 'Demo data',
+    homeHidden: true, // Brandon, 2026-12-03: off the home page; page, card on /case-studies and /industries link stay
   },
 ];
 
 /** The cards the page shows, in order. Tiles marked hidden are left out. */
 export const showcaseTiles: ShowcaseTile[] = ALL_TILES.filter((t) => !t.hidden);
+
+/** The cards the home page preview rotation shows: showcaseTiles minus any marked homeHidden. */
+export const homeShowcaseTiles: ShowcaseTile[] = showcaseTiles.filter((t) => !t.homeHidden);

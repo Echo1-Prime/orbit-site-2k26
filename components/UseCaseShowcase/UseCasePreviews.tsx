@@ -11,7 +11,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { showcaseTiles } from '@/lib/landing/showcase';
+import { homeShowcaseTiles } from '@/lib/landing/showcase';
 import type { ShowcaseTile } from '@/lib/landing/showcase';
 import styles from './UseCasePreviews.module.css';
 
@@ -26,7 +26,7 @@ const DEFAULT_HEADING = 'Case studies';
 const DEFAULT_INTRO = 'Real use cases. Pick one to preview it.'; // Josh, 2026-11-27: the Ignition case names 13|7 Waterworks
 const ROTATE_MS = 4000;
 
-export function UseCasePreviews({ heading = DEFAULT_HEADING, intro = DEFAULT_INTRO, tiles = showcaseTiles }: UseCasePreviewsProps) {
+export function UseCasePreviews({ heading = DEFAULT_HEADING, intro = DEFAULT_INTRO, tiles = homeShowcaseTiles }: UseCasePreviewsProps) {
   const [active, setActive] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [hold, setHold] = useState(false);
