@@ -6,7 +6,8 @@ import styles from './ConsentBanner.module.css';
 
 // First-visit cookie banner for Google Consent Mode v2. Renders nothing on the
 // server and nothing once a choice is stored, so returning visitors never see
-// it. Accept grants analytics + Google Ads; Decline keeps everything denied.
+// it. Accept grants analytics + Google Ads; Decline keeps everything denied and
+// also stops the Apollo visitor tracker (ApolloTracker reads marketing: false).
 // Consent Mode defaults to denied (see GoogleTagManager), so no tag stores data
 // before a choice is made either way.
 
@@ -36,8 +37,9 @@ export default function ConsentBanner() {
   return (
     <div className={styles.banner} role="dialog" aria-live="polite" aria-label="Cookie consent">
       <p className={styles.text}>
-        We use Google Analytics and Google Ads cookies to understand traffic and measure our
-        campaigns. Nothing is stored until you accept. See our{' '}
+        We use Apollo to see which companies visit this site, and Google Analytics and Google Ads
+        cookies to understand traffic and measure our campaigns. Google cookies are set only if you
+        accept. Decline turns off Apollo and Google. See our{' '}
         <a href="/privacy" className={styles.link}>privacy policy</a>.
       </p>
       <div className={styles.actions}>
