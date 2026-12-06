@@ -1,8 +1,10 @@
 # Analytics & conversion tracking — the index
 
 Single reference for the tags on echo1labs.com. The site loads **one** Google Tag
-Manager container, consent-gated; everything else is configured inside GTM or
-deferred. IDs were salvaged from the prior `echo-1-com` site.
+Manager container, consent-gated, and the Apollo website visitor tracker
+(on unless the visitor opts out); everything else is configured inside GTM or
+deferred. Every outside service the site uses is named in the Privacy Policy,
+Section 6.4 (`lib/legal/privacy-policy.ts`): add a row there when you add one. IDs were salvaged from the prior `echo-1-com` site.
 
 ## Codes
 
@@ -14,7 +16,7 @@ deferred. IDs were salvaged from the prior `echo-1-com` site.
 | GTM (Mingma, retired) | `GTM-TKHF2XW6` | **Do not use.** Shared Mingma container, retired on the switch to the dedicated container. |
 | Meta Pixel | `4022898854649294` | **Deferred.** Still a Mingma-shared pixel — not wired here to keep the brands unblended. Add only after a dedicated Echo 1 pixel exists. |
 | Meta domain verification | `4i151jjoe2ruin028igumdwk0qbovd` | Deferred (Mingma-shared). |
-| Apollo website tracker | `685da1797405550015b1c58c` | Deferred (Mingma-shared). |
+| Apollo website tracker | `685da1797405550015b1c58c` | **Installed** (Echo 1 Labs Apollo account; app ID read from Apollo's install-script endpoint 2026-12-06). Loaded on every page by `components/Analytics/ApolloTracker.tsx` via `APOLLO_APP_ID` in `lib/site.ts`, in the document head. Loads for everyone by default; does **not** load after a banner Decline or when the browser sends Global Privacy Control. Intent paths live in Apollo (Settings, Website Visitors), not in the repo. Not in GTM: do not add an Apollo tag there or it loads twice. |
 | RevMethods | `cmieqkmr3000213xanyxpliqc` | Deferred (Mingma-shared). |
 | LinkedIn Insight | — | **None.** No partner ID has ever been provisioned. Nothing to wire. |
 

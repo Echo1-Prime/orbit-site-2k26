@@ -19,11 +19,11 @@ import type { LegalSection, OpenItem } from './types';
 export const PRIVACY_IS_DRAFT = false;
 
 /** CONFIRM: formation date or later, ISO format YYYY-MM-DD. */
-const EFFECTIVE_DATE: string = '2026-10-19';
+const EFFECTIVE_DATE: string = '2026-12-06';
 
 export const PRIVACY_META = {
   title: 'Privacy Policy',
-  version: '1.0',
+  version: '1.1',
   effectiveDate: EFFECTIVE_DATE,
   entity: LEGAL_ENTITY,
   address: POSTAL_ADDRESS,
@@ -31,7 +31,7 @@ export const PRIVACY_META = {
   contactEmail: LEGAL_EMAIL,
   termsUrl: `${SITE_URL}/terms-of-service`,
   versionNote:
-    'Version 1.0 is the first edition issued by ' +
+    'Version 1.1 adds the Apollo website visitor tracker and names every service echo1labs.com uses (Sections 2.7, 6.4, and 13). Version 1.0 was the first edition issued by ' +
     LEGAL_ENTITY +
     '. Prior privacy notices for the Platform were issued by a predecessor entity and are superseded.',
 } as const;
@@ -65,7 +65,7 @@ export const PRIVACY_OPEN_ITEMS: OpenItem[] = [
   {
     key: 'counsel-signoff',
     status: 'COUNSEL',
-    note: 'Texas-licensed attorney review, with attention to Sections 6, 10.2, and 13 (advertising cookies and opt-out treatment).',
+    note: 'Texas-licensed attorney review, with attention to Sections 2.7, 6, 10.2, 11, and 13: advertising cookies, the Apollo visitor tracker that loads by default (whether it is a "sale" or "sharing"), opt-out treatment, and whether a "Do Not Sell or Share" link is required.',
   },
 ];
 
@@ -83,6 +83,9 @@ export const PRIVACY_CHANGES: string[] = [
   'Section 5.3 and 10.3: TRAIGA described to statutory scope; the self-imposed "we maintain AI governance documentation available on request" commitment removed, consistent with the Terms.',
   'Section 1 and 6.1: DPA made conditional (incorporated if executed), consistent with Terms Section 17.4.',
   'Punctuation only: em dashes replaced. No wording changed by that pass.',
+  'v1.1 (2026-12-06): Apollo website visitor tracker added. It loads on every echo1labs.com page by default and does not load when the visitor declines in the consent banner or the browser sends Global Privacy Control. Disclosed in Sections 2.7, 6, 6.4, 10.1, 10.2, 11, and 13.',
+  'v1.1 (2026-12-06): owner decision (Josh): name every service echo1labs.com uses, not only Google. Section 6.4 lists them by name. Platform sub-processors stay as categories in Section 6.1.',
+  'v1.1 (2026-12-06): "We do not sell your personal information" narrowed to "for money", and the Section 13.1 sentence "We do not use social-media or other third-party advertising trackers on this site" replaced, because Apollo is a third-party tracker that may count as a sale or sharing under state law.',
   'Not changed in substance: Sections 3, 4, 5.1, 5.2, 5.4, 6.2, 6.3, 7, 8, 9, 11 (rights list), 12 (rights list), 14, 16.',
 ];
 
@@ -158,6 +161,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       {
         type: 'p',
         text: `If you sign up with us at an event, for example through the QR code at our booth, we collect the details you give us (such as name, phone, work email, company, and LinkedIn profile link). Before we follow up, we may use your work email to look up public business information about you and your company, such as your LinkedIn profile, job title, and company details, through third-party business data providers. We use this only to make our follow-up relevant to your business, and we do not sell it. To see what we hold or have it deleted, email us at ${PRIVACY_EMAIL}.`,
+      },
+      { type: 'h3', text: '2.7 Website Visitor Identification (Apollo)' },
+      {
+        type: 'p',
+        text: `echo1labs.com runs Apollo's website visitor tracker on every page. It records the pages you view and when, your IP address, and your browser and device details, and it may store an identifier in your browser. Apollo uses this to tell us which company you likely work for and, where Apollo can match you to a business contact in its own data (sometimes with its identity partners), who you are. We use this only to understand which businesses are interested in ${E} and to follow up with relevant information. The tracker runs from your first page unless you opt out: it does not load if you decline in the consent banner or if your browser sends a Global Privacy Control signal. A decline takes effect from the next page you load.`,
       },
     ],
   },
@@ -243,11 +251,15 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       {
         type: 'p',
         strong: true,
-        text: 'We do not sell your personal information. We do not share Client Data for advertising of any kind.',
+        text: 'We do not sell your personal information for money. We do not share Client Data for advertising of any kind.',
       },
       {
         type: 'p',
-        text: `On echo1labs.com, and only after you accept advertising cookies, we use Google Ads to measure and personalize our advertising. Under some state privacy laws that use of advertising cookies may be treated as "sharing" or "targeted advertising." You can decline or withdraw that consent at any time as described in Sections 10.2 and 13. We disclose information only as described below.`,
+        text: `On echo1labs.com, and only after you accept advertising cookies, we use Google Ads to measure and personalize our advertising. Under some state privacy laws that use of advertising cookies may be treated as "sharing" or "targeted advertising." You can decline or withdraw that consent at any time as described in Sections 10.2 and 13.`,
+      },
+      {
+        type: 'p',
+        text: `On echo1labs.com we also run Apollo's website visitor tracker for every visitor who has not opted out (Section 2.7). Apollo is a business data provider and may combine what it observes with its own business contact data. Under some state privacy laws that may be treated as a "sale" or "sharing" of personal information. You can opt out at any time by declining in the consent banner or by sending a Global Privacy Control signal. We disclose information only as described below.`,
       },
       { type: 'h3', text: '6.1 Sub-Processors and Service Providers' },
       {
@@ -278,6 +290,30 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       {
         type: 'p',
         text: 'In connection with a merger, acquisition, or sale of assets, information may transfer to a successor entity with appropriate confidentiality protections and required customer notification.',
+      },
+      { type: 'h3', text: '6.4 Services Used on echo1labs.com' },
+      {
+        type: 'p',
+        text: 'These are the outside services echo1labs.com uses, by name, what each does, and when it runs.',
+      },
+      {
+        type: 'table',
+        head: ['Service', 'What it does', 'When it runs'],
+        rows: [
+          ['Vercel', 'Hosts the site, stores site files, and routes Orbit concierge requests to our AI model provider', 'Every visit'],
+          ['Apollo', 'Website visitor identification: which companies, and where possible which people, visit and which pages they view (Section 2.7)', 'Every visit, unless you decline in the consent banner or your browser sends Global Privacy Control'],
+          ['Google Tag Manager', 'Loads the Google Analytics and Google Ads tags; sets no analytics or advertising storage before you accept', 'Every visit'],
+          ['Google Analytics', 'Measures how the site is used', 'Only after you accept cookies'],
+          ['Google Ads', 'Measures and personalizes our advertising', 'Only after you accept cookies'],
+          ['Anthropic (Claude)', 'Generates the Orbit concierge replies', 'When you type to Orbit'],
+          ['ElevenLabs', 'Turns Orbit replies into speech', 'When you use Orbit with sound on'],
+          ['n8n', 'Routes contact form messages and unsubscribe requests', 'When you send the contact form or unsubscribe'],
+          ['Slack', 'Notifies our team of new contact form messages', 'When you send the contact form'],
+          ['Airtable', 'Stores contact form leads in our sales pipeline', 'When you send the contact form'],
+          ['Zoom', 'Zoom Scheduler books meetings with our team', 'When you book a meeting'],
+          ['Soro', 'Shows our blog feed on the blog page', 'When you open the blog page'],
+          ['Resend', 'Sends sign-in email for the Echo 1 Labs Sales Academy', 'Academy members only'],
+        ],
       },
     ],
   },
@@ -343,6 +379,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           ['Portability', 'Receive your data in a portable, machine-readable format.'],
           ['Opt-out (marketing)', 'Unsubscribe from promotional email at any time via the unsubscribe link.'],
           ['Opt-out (advertising cookies)', 'Decline or withdraw consent for analytics and advertising cookies on echo1labs.com (Section 13).'],
+          ['Opt-out (visitor identification)', 'Decline in the consent banner or send a Global Privacy Control signal to stop the Apollo tracker on echo1labs.com (Section 2.7).'],
           ['Restriction / objection', 'Request restriction of, or object to, certain processing.'],
         ],
       },
@@ -376,7 +413,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       { type: 'h3', text: '10.2 Sale, Targeted Advertising, and Opt-Out Signals' },
       {
         type: 'p',
-        text: `${E} does not sell personal data. On echo1labs.com we use consent-gated advertising cookies as described in Section 13, which may constitute targeted advertising under the TDPSA. You can opt out by declining cookies in the consent banner, by clearing this site's cookies, or by sending an opt-out preference signal such as Global Privacy Control from your browser; we treat a Global Privacy Control signal as a decline of analytics and advertising cookies. The Platform itself (your Tenant and Client Data) is never used for advertising.`,
+        text: `${E} does not sell personal data for money. On echo1labs.com we use consent-gated advertising cookies as described in Section 13, which may constitute targeted advertising under the TDPSA, and Apollo's website visitor tracker (Section 2.7), which may be treated as a sale of personal data. You can opt out by declining in the consent banner, by clearing this site's cookies, or by sending an opt-out preference signal such as Global Privacy Control from your browser; we treat a Global Privacy Control signal as a decline of analytics and advertising cookies and do not load the Apollo tracker. The Platform itself (your Tenant and Client Data) is never used for advertising.`,
       },
       { type: 'h3', text: '10.3 TRAIGA' },
       {
@@ -397,7 +434,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           'Right to know the categories and specific pieces of personal information we collect.',
           'Right to delete personal information we have collected, subject to exceptions.',
           'Right to correct inaccurate personal information we maintain.',
-          'Right to opt out of sale or sharing: we do not sell personal information. Advertising cookies on echo1labs.com may be "sharing" for cross-context behavioral advertising; decline them in the consent banner or send a Global Privacy Control signal, which we honor.',
+          'Right to opt out of sale or sharing: we do not sell personal information for money. Advertising cookies on echo1labs.com may be "sharing" for cross-context behavioral advertising, and the Apollo website visitor tracker may be a "sale" or "sharing"; opt out of both by declining in the consent banner or by sending a Global Privacy Control signal, which we honor.',
           'Right to limit use of sensitive personal information.',
           'Right to non-discrimination.',
         ],
@@ -451,11 +488,12 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           ['Functional / preference', 'Remembering user preferences, language, and interface settings.'],
           ['Analytics (consent-gated)', 'Google Analytics, loaded through Google Tag Manager, to understand how echo1labs.com is used. Set only after you accept.'],
           ['Advertising (consent-gated)', 'Google Ads, loaded through Google Tag Manager, to measure and personalize our advertising. Set only after you accept.'],
+          ['Visitor identification (on unless you opt out)', 'Apollo website visitor tracker, on every page of echo1labs.com, to identify the companies and, where possible, the people who visit (Section 2.7). Does not load after you decline or when your browser sends Global Privacy Control.'],
         ],
       },
       {
         type: 'p',
-        text: `When you first visit echo1labs.com, a banner lets you accept or decline analytics and advertising cookies; until you choose, analytics and advertising storage stay off. You can change your choice at any time by clearing this site's cookies in your browser. If your browser sends a Global Privacy Control signal, we treat it as a decline and do not show the banner. We do not use social-media or other third-party advertising trackers on this site. The Platform itself uses only strictly necessary and functional cookies.`,
+        text: `When you first visit echo1labs.com, a banner lets you accept or decline analytics and advertising cookies; until you choose, analytics and advertising storage stay off. The Apollo visitor tracker runs from your first page unless you decline, and a decline stops it from the next page you load. You can change your choice at any time by clearing this site's cookies in your browser. If your browser sends a Global Privacy Control signal, we treat it as a decline, do not load the Apollo tracker, and do not show the banner. Apart from Google and Apollo, we do not add tracking or social-media advertising trackers to this site. The blog page loads Soro's blog feed script, which is covered by Soro's own privacy policy. The Platform itself uses only strictly necessary and functional cookies.`,
       },
       { type: 'h3', text: '13.2 Messaging Consent' },
       {

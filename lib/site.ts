@@ -13,6 +13,13 @@ export const SITE_DESCRIPTION =
 // docs/analytics-tracking.md.
 export const GTM_ID = 'GTM-5BDZ45QD';
 
+// Apollo website visitor tracker: the app ID of the Echo 1 Labs Apollo account
+// (read from Apollo's install-script endpoint 2026-12-06, never typed by hand).
+// Loaded on every page by components/Analytics/ApolloTracker.tsx, except when
+// the visitor declines in the consent banner or the browser sends Global
+// Privacy Control. Intent paths are configured in Apollo, not here.
+export const APOLLO_APP_ID = '685da1797405550015b1c58c';
+
 // Contact: values carried from the existing production Organization schema.
 export const CONTACT_EMAIL = 'hello@echo1labs.com';
 // Privacy and data-rights requests route to a dedicated inbox.

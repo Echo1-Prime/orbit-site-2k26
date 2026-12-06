@@ -5,6 +5,7 @@ import ConciergeMount from '@/components/Concierge/ConciergeMount';
 import JsonLd from '@/components/JsonLd';
 import Attribution from '@/components/Analytics/Attribution';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/Analytics/GoogleTagManager';
+import ApolloTracker from '@/components/Analytics/ApolloTracker';
 import ConsentBanner from '@/components/ConsentBanner/ConsentBanner';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/site';
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}>
       <head>
         <GoogleTagManager />
+        <ApolloTracker />
         <Attribution />
       </head>
       <body>
