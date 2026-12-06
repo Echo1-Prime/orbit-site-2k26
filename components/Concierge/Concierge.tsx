@@ -197,8 +197,8 @@ export default function Concierge() {
         aria-expanded={view !== 'closed'}
         onClick={() => (view === 'closed' ? open('text') : setView('closed'))}
       >
-        {/* The animated Agent Orbit mark (design system canvas), replacing the old dot ring. */}
-        <AgentOrbitMark size={64} animate={!reduced} scriptSrc="/assets/orbit-mark-canvas.js" aria-hidden="true" />
+        {/* The animated Agent Orbit mark: same orbital as the site header. */}
+        <AgentOrbitMark size={64} animate={!reduced} aria-hidden="true" />
         <span className={styles.launcherLabel}>Ask Orbit</span>
       </button>
 
