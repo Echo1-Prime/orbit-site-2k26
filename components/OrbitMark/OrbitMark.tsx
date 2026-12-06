@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties, SVGProps } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 export type OrbitMarkState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'reveal';
@@ -23,14 +24,17 @@ export default function OrbitMark({
   state = 'idle',
   reduced: reducedProp,
   className = '',
+  style,
   'aria-label': ariaLabel = 'Orbit',
+  ...rest
 }: {
   size?: number;
   state?: OrbitMarkState;
   reduced?: boolean;
   className?: string;
+  style?: CSSProperties;
   'aria-label'?: string;
-}) {
+} & Omit<SVGProps<SVGSVGElement>, 'width' | 'height' | 'viewBox' | 'xmlns' | 'role' | 'className' | 'style' | 'aria-label'>) {
   const auto = useReducedMotion();
   const reduced = reducedProp ?? auto;
   const k = SPEED[state] ?? 1;
@@ -67,7 +71,8 @@ export default function OrbitMark({
       role="img"
       aria-label={ariaLabel}
       className={className}
-      style={{ display: 'block', overflow: 'visible' }}
+      style={{ display: 'block', overflow: 'visible', ...style }}
+      {...rest}
     >
       <defs>
         <radialGradient id="om-core" cx="50%" cy="50%" r="50%">
