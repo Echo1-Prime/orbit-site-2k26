@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Script from 'next/script';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import { Eyebrow, Badge } from '@/components/ds';
@@ -122,6 +123,13 @@ export default function BlogIndexPage() {
               </Link>
             ))}
           </div>
+
+          {/* Soro blog embed: renders Soro-published articles below the seed posts */}
+          <div id="soro-blog" style={{ marginTop: '3rem' }} />
+          <Script
+            src="https://app.trysoro.com/api/embed/a9c9a5c1-6aec-4de7-884f-f2e64494c517"
+            strategy="afterInteractive"
+          />
         </div>
       </section>
     </>
