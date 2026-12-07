@@ -23,7 +23,7 @@ const EFFECTIVE_DATE: string = '2026-12-06';
 
 export const PRIVACY_META = {
   title: 'Privacy Policy',
-  version: '1.1',
+  version: '1.2',
   effectiveDate: EFFECTIVE_DATE,
   entity: LEGAL_ENTITY,
   address: POSTAL_ADDRESS,
@@ -31,7 +31,7 @@ export const PRIVACY_META = {
   contactEmail: LEGAL_EMAIL,
   termsUrl: `${SITE_URL}/terms-of-service`,
   versionNote:
-    'Version 1.1 adds the Apollo website visitor tracker and names every service echo1labs.com uses (Sections 2.7, 6.4, and 13). Version 1.0 was the first edition issued by ' +
+    'Version 1.2 names the Platform sub-processors in Section 6.1. Version 1.1 added the Apollo website visitor tracker and names every service echo1labs.com uses (Sections 2.7, 6.4, and 13). Version 1.0 was the first edition issued by ' +
     LEGAL_ENTITY +
     '. Prior privacy notices for the Platform were issued by a predecessor entity and are superseded.',
 } as const;
@@ -86,6 +86,7 @@ export const PRIVACY_CHANGES: string[] = [
   'v1.1 (2026-12-06): Apollo website visitor tracker added. It loads on every echo1labs.com page by default and does not load when the visitor declines in the consent banner or the browser sends Global Privacy Control. Disclosed in Sections 2.7, 6, 6.4, 10.1, 10.2, 11, and 13.',
   'v1.1 (2026-12-06): owner decision (Josh): name every service echo1labs.com uses, not only Google. Section 6.4 lists them by name. Platform sub-processors stay as categories in Section 6.1.',
   'v1.1 (2026-12-06): "We do not sell your personal information" narrowed to "for money", and the Section 13.1 sentence "We do not use social-media or other third-party advertising trackers on this site" replaced, because Apollo is a third-party tracker that may count as a sale or sharing under state law.',
+  'v1.2 (2026-12-06): owner decision (Josh): Section 6.1 now names each Platform sub-processor in a Named service column, sourced from the live Platform code and configuration. Added rows: AI media generation, Voice services, Document storage. Payment processor reads "None connected to the Platform today". Communications narrowed to team notifications (Slack); no email provider is named because none was found in the Platform code. Services a Customer connects (Section 2.4) are pointed to Sections 2.4 and 15.',
   'Not changed in substance: Sections 3, 4, 5.1, 5.2, 5.4, 6.2, 6.3, 7, 8, 9, 11 (rights list), 12 (rights list), 14, 16.',
 ];
 
@@ -262,24 +263,32 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         text: `On echo1labs.com we also run Apollo's website visitor tracker for every visitor who has not opted out (Section 2.7). Apollo is a business data provider and may combine what it observes with its own business contact data. Under some state privacy laws that may be treated as a "sale" or "sharing" of personal information. You can opt out at any time by declining in the consent banner or by sending a Global Privacy Control signal. We disclose information only as described below.`,
       },
       { type: 'h3', text: '6.1 Sub-Processors and Service Providers' },
+      // Named services sourced 2026-12-06 from agent-orbit-app main fd8d230 (package.json, api/**),
+      // Vercel project agent-orbit production env var NAMES, and Supabase ukolntqrqzdiojfdfedw.
+      // UNVERIFIED(model behind Amazon Bedrock agents: AWS read failed this session) so the row names the service, not the model.
+      // UNVERIFIED(email provider for Platform mail: no email-sending code found in agent-orbit-app) so no email provider is named.
+      // UNVERIFIED(how Customers pay today: no payment processor is wired in the Platform; Stripe checkout is stubbed in api/marketplace/activate.ts).
       {
         type: 'table',
-        head: ['Category', 'Purpose'],
+        head: ['Category', 'Purpose', 'Named service'],
         rows: [
-          ['AI model providers', 'Generating AI Outputs from Client Data and powering the Orbit concierge'],
-          ['Cloud infrastructure', 'Hosting, compute, storage, security, and first-party usage analytics'],
-          ['Database services', 'Data persistence and multi-tenant isolation'],
-          ['Application deployment platform', 'Application hosting and edge delivery'],
-          ['Workflow automation', 'Automated workflow orchestration'],
-          ['Payment processor', 'Processing fees and payments'],
-          ['Communications providers', 'Email, messaging, and customer notifications'],
-          ['Website analytics and advertising (consent-gated)', 'Traffic measurement and advertising performance on echo1labs.com'],
-          ['Business data providers', 'Looking up public business information about event sign-ups and prospects (Section 2.6)'],
+          ['AI model providers', 'Generating AI Outputs from Client Data and powering the Orbit concierge', 'Anthropic (Claude); Amazon Bedrock'],
+          ['AI media generation', 'Generating images and video when a Customer asks for them', 'fal'],
+          ['Voice services', 'Converting speech to text and text to speech in voice conversations with AI Agents', 'Deepgram; ElevenLabs; Inworld'],
+          ['Cloud infrastructure', 'Hosting, compute, storage, encryption keys, security, and first-party usage analytics', 'Amazon Web Services'],
+          ['Database services', 'Data persistence and multi-tenant isolation', 'Supabase'],
+          ['Application deployment platform', 'Application hosting and edge delivery', 'Vercel'],
+          ['Workflow automation', 'Automated workflow orchestration', 'n8n'],
+          ['Document storage', 'Storing research reports about prospects (Section 2.6)', 'GitHub'],
+          ['Payment processor', 'Processing fees and payments', 'None connected to the Platform today'],
+          ['Communications providers', 'Notifying our team, including Ledger alerts', 'Slack'],
+          ['Website analytics and advertising (consent-gated)', 'Traffic measurement and advertising performance on echo1labs.com', 'Google Analytics; Google Ads (Section 6.4)'],
+          ['Business data providers', 'Looking up public business information about event sign-ups and prospects (Section 2.6)', 'Apollo'],
         ],
       },
       {
         type: 'p',
-        text: `A current list of named sub-processors, including processing locations, is available on request at ${PRIVACY_EMAIL} and in any executed DPA. We review the security of each sub-processor before onboarding and bind each to obligations no less protective than those in this Policy.`,
+        text: `These are the sub-processors we use for the Platform today. Processing locations are available on request at ${PRIVACY_EMAIL} and in any executed DPA. Services you connect to the Platform yourself, such as accounting, CRM, and social media accounts, are described in Sections 2.4 and 15. We review the security of each sub-processor before onboarding and bind each to obligations no less protective than those in this Policy.`,
       },
       { type: 'h3', text: '6.2 Legal and Safety Requirements' },
       {
