@@ -169,9 +169,9 @@ const ALL_TILES: ShowcaseTile[] = [
     kick: medtechCopy.eyebrow,
     title: medtechCopy.headline,
     // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `what` lines.
-    in: 'Physician questions, reorders and the odd complaint, by text, call and email.',
+    in: 'Physician questions, reorders, patient check-in and billing, by text, call, email and the front desk.',
     // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `orbit` lines.
-    agent: 'Answers from documents your team signed off, drafts each order and routes complaints to Quality with the time it heard them.',
+    agent: 'Answers from documents your team signed off, drafts orders and claims, matches each patient to one chart and routes complaints to Quality with the time it heard them.',
     you: medtechCopy.closing, // verbatim: "Supervised by you."
     ctaLabel: 'See MedTech →', // written for review, same pattern as "See Trucking →"
     href: `/use-cases/${medtechCopy.slug}`,
