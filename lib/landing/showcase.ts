@@ -171,7 +171,7 @@ const ALL_TILES: ShowcaseTile[] = [
     // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `what` lines.
     in: 'Physician questions, reorders and the odd complaint, by text, call and email.',
     // DRAFT-FOR-JOSH. Drawn from medtechCopy locations `orbit` lines.
-    agent: 'Answers from your approved documents, drafts each order and routes complaints to Quality with the time it heard them.',
+    agent: 'Answers from documents your team signed off, drafts each order and routes complaints to Quality with the time it heard them.',
     you: medtechCopy.closing, // verbatim: "Supervised by you."
     ctaLabel: 'See MedTech →', // written for review, same pattern as "See Trucking →"
     href: `/use-cases/${medtechCopy.slug}`,
@@ -179,8 +179,7 @@ const ALL_TILES: ShowcaseTile[] = [
     poster: `${MEDTECH_ASSET}-960.webp`,
     posterSmall: `${MEDTECH_ASSET}-640.webp`,
     demoLabel: 'Demo data',
-    // Brandon, 2026-12-07: unlisted. Off the home page and /case-studies; /use-cases/medtech still works by direct link.
-    hidden: true,
+    // Relisted 2026-12-08 (unlisted 2026-12-07): back on the home page and /case-studies with the MedTech 3D clip.
   },
 ];
 
