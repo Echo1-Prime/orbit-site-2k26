@@ -64,10 +64,10 @@ const REAL_ESTATE_ASSET = '/videos/showcase/real-estate-card-82f19ba9';
    scene canvas), captured 2026-10-13; the hex is the sha-256 prefix of the show's served HTML. */
 const JOBS_3D_ASSET = '/videos/showcase/track-your-jobs-in-3d-card-dcd40d13';
 
-/* Life sciences and MedTech (Brandon, 2026-12-01): a silent 11 s loop of the static demo at public/demos/medtech
-   (fictional company, demo data), captured with a scripted browser walk: approve two drafts, route a complaint, draft a
-   check-in. The hex is the sha-256 prefix of the served demo HTML. */
-const MEDTECH_ASSET = '/videos/showcase/medtech-card-f38a9370';
+/* Life sciences and MedTech: a silent 11 s loop of the MedTech 3D use case (e1-event-booths, fictional company, demo
+   data), captured with scripts/specs/medtech-card.json: overview, the surgery center, the kit moves shelf to cart, the
+   case runs, pull back. The hex is the sha-256 prefix of the served index.html. The old medtech-card-f38a9370 files are orphaned. */
+const MEDTECH_ASSET = '/videos/showcase/medtech-card-90bb7fc8';
 
 const ALL_TILES: ShowcaseTile[] = [
   {
