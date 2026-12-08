@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 const INDUSTRIES: { name: string; line: string; href: string; tag: string }[] = [
   { name: 'Oilfield and field logistics', line: 'A spill call becomes a dispatched crew, a manifest and an invoice.', href: '/use-cases/oilfield-spill-response', tag: 'Ignition' },
   { name: 'Construction', line: 'Plan set in, priced bid out, job tracked in 3D.', href: PRODUCT_NAME_ROUTE.Titan, tag: 'Titan' },
-  { name: 'Life sciences and medical devices', line: 'Physician questions answered from approved documents. Complaints routed to Quality the moment they are heard.', href: '/use-cases/medtech', tag: 'New' },
   { name: 'Trucking and logistics', line: 'Gate, dock and back office on one screen.', href: '/use-cases/trucking', tag: 'Use case' },
   { name: 'Real estate development', line: 'A traced site, walked in 3D.', href: '/use-cases/real-estate-development', tag: 'Use case' },
   { name: 'Crude treating', line: 'Off-spec crude to pipeline spec, step by step.', href: '/use-cases/how-crude-treating-works', tag: 'Use case' },

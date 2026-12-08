@@ -179,7 +179,8 @@ const ALL_TILES: ShowcaseTile[] = [
     poster: `${MEDTECH_ASSET}-960.webp`,
     posterSmall: `${MEDTECH_ASSET}-640.webp`,
     demoLabel: 'Demo data',
-    homeHidden: true, // Brandon, 2026-12-03: off the home page; page, card on /case-studies and /industries link stay
+    // Brandon, 2026-12-07: unlisted. Off the home page and /case-studies; /use-cases/medtech still works by direct link.
+    hidden: true,
   },
 ];
 
