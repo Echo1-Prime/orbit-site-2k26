@@ -153,7 +153,10 @@ test('no role, an unknown role or a bad id sees nothing', () => {
   assert.equal(canViewClip('partner', '../P01'), false);
 });
 
-// Required training is Josh's demos and talks (D clips). The Grant call (T clips) is reference only.
+// Required training is Josh's demos and talks (D clips) plus the Meyer Design call (T16 to T26).
+// The Grant call (T01 to T15) is reference only.
+const MEYER_IDS = ['T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26'];
+const GRANT_ID = /\bT(0\d|1[0-5])\b/;
 function loadContent() {
   const page = readFileSync(new URL('../academy-private/index.html', import.meta.url), 'utf8');
   const start = page.indexOf('const CLIPS = {');
@@ -161,7 +164,7 @@ function loadContent() {
   assert.ok(start > 0 && end > start, 'content block not found');
   const src = `${page.slice(start, end)};({CLIPS,MODULES,GRANT_LESSONS,ALL_CLIPS,MATCH,CERT,GAME})`;
   return runInNewContext(src) as {
-    CLIPS: Record<string, { kind: string }>;
+    CLIPS: Record<string, { kind: string; req?: boolean; t: string }>;
     MODULES: { id: string; lessons: { c: string }[]; quiz: { p: string; o: string[]; a: number }[] }[];
     GRANT_LESSONS: { c: string }[];
     ALL_CLIPS: string[];
@@ -171,18 +174,33 @@ function loadContent() {
   };
 }
 
-test('required modules use only D clips that exist, and cover D01 to D15', () => {
+test('required modules use only D clips and required call clips, and cover D01 to D15 and T16 to T26', () => {
   const { CLIPS, MODULES, ALL_CLIPS } = loadContent();
   const lessonClips = MODULES.flatMap((m) => m.lessons.map((l) => l.c));
   for (const c of lessonClips) {
-    assert.match(c, /^D\d{2}$/, `${c} is not a D clip`);
     assert.ok(CLIPS[c], `${c} missing from CLIPS`);
+    assert.ok(/^D\d{2}$/.test(c) || CLIPS[c].req === true, `${c} is neither a D clip nor a required call clip`);
   }
   const library = ['D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09'];
   const required = new Set([...lessonClips, ...library]);
-  for (const id of ['D01', ...NOV5_IDS, ...library]) assert.ok(required.has(id), `${id} is not required anywhere`);
-  assert.deepEqual([...ALL_CLIPS], Object.keys(CLIPS).filter((c) => c.startsWith('D')));
-  assert.equal(ALL_CLIPS.length, 15);
+  for (const id of ['D01', ...NOV5_IDS, ...library, ...MEYER_IDS]) assert.ok(required.has(id), `${id} is not required anywhere`);
+  assert.deepEqual([...ALL_CLIPS], Object.keys(CLIPS).filter((c) => c.startsWith('D') || CLIPS[c].req === true));
+  assert.deepEqual(Object.keys(CLIPS).filter((c) => CLIPS[c].req === true), MEYER_IDS);
+  assert.equal(ALL_CLIPS.length, 26);
+});
+
+test('the Meyer call clips are staff only and name no referrer or other client', () => {
+  const { CLIPS, MODULES } = loadContent();
+  for (const id of MEYER_IDS) {
+    assert.equal(CLIPS[id].kind, 'film');
+    assert.equal(clipAudience(id), 'internal');
+    assert.equal(canViewClip('partner', id), false, `${id} reaches partners`);
+    for (const role of ['owner', 'point-of-contact', 'member'] as Role[]) assert.equal(canViewClip(role, id), true, `${role} ${id}`);
+  }
+  const page = readFileSync(new URL('../academy-private/index.html', import.meta.url), 'utf8');
+  assert.ok(!/\b(Norm|Norman|Dan King|One Global|Parkside)\b/.test(page), 'page names the referrer, a third party or another client');
+  const m8 = MODULES.find((m) => m.id === 'm8');
+  assert.ok(m8 && m8.quiz.length >= 5, 'Meyer module needs a quiz to be passable');
 });
 
 test('the Grant call clips stay in the page as reference and are never required', () => {
@@ -194,7 +212,7 @@ test('the Grant call clips stay in the page as reference and are never required'
     assert.ok(!ALL_CLIPS.includes(l.c), `${l.c} counted as required`);
   }
   const text = JSON.stringify(MODULES);
-  assert.ok(!/\bT\d{2}\b/.test(text), 'a required module mentions a T clip');
+  assert.ok(!GRANT_ID.test(text), 'a required module uses a Grant call clip');
   assert.ok(!/grant|kennedy/i.test(text), 'a required module names Grant');
 });
 

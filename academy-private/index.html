@@ -242,10 +242,22 @@ const CLIPS = {
  T12:{t:"The after-hours phone question",len:"1:59",kind:"film",skill:"Discovery"},
  T13:{t:"Site compliance and feature requests",len:"2:56",kind:"film",skill:"Listening"},
  T14:{t:"Next steps: collateral, access, scheduling",len:"2:17",kind:"film",skill:"Close"},
- T15:{t:"Offering pre-call coaching and homework",len:"1:19",kind:"film",skill:"Close"}
+ T15:{t:"Offering pre-call coaching and homework",len:"1:19",kind:"film",skill:"Close"},
+ T16:{t:"Open with their initiatives",len:"0:22",kind:"film",skill:"Discovery",req:true},
+ T17:{t:"Hear what they already run",len:"1:50",kind:"film",skill:"Discovery",req:true},
+ T18:{t:"Who owns rollout, and what drives it",len:"2:22",kind:"film",skill:"Discovery",req:true},
+ T19:{t:"The scope correction",len:"1:34",kind:"film",skill:"Listening",req:true},
+ T20:{t:"What the buyer actually wants",len:"1:53",kind:"film",skill:"Listening",req:true},
+ T21:{t:"The buyer designs the test",len:"1:48",kind:"film",skill:"Pilot scope",req:true},
+ T22:{t:"Objection: drawing ownership and confidentiality",len:"3:14",kind:"film",skill:"Objection handling",req:true},
+ T23:{t:"Recap the ask",len:"0:28",kind:"film",skill:"Close",req:true},
+ T24:{t:"Close without a date",len:"0:56",kind:"film",skill:"Close",req:true},
+ T25:{t:"Where Titan fits their pain",len:"0:50",kind:"film",skill:"Demo strategy",req:true,flag:"Titan is not shown on Echo calls yet. Internal only."},
+ T26:{t:"Napkin to building",len:"0:29",kind:"film",skill:"Demo strategy",req:true,flag:"Titan is not shown on Echo calls yet. Internal only."}
 };
-/* Required clips are the D clips: Josh’s demos and presentations. The T clips are the Grant call, reference only. */
-const ALL_CLIPS = Object.keys(CLIPS).filter(c=>c[0]==="D");
+/* Required clips: the D clips (Josh’s demos and talks) and the real-call clips marked req (the Meyer Design call, T16 to T26).
+   The Grant call (T01 to T15) stays reference only. */
+const ALL_CLIPS = Object.keys(CLIPS).filter(c=>c[0]==="D" || CLIPS[c].req);
 
 /* The moment: the prospect's question or the situation behind each Do and Don't */
 const CTX = {
@@ -263,6 +275,17 @@ const CTX = {
  T12:{at:"Minute 52",who:"Grant says",t:"“I’m happy to spitball where to go with this.” Josh suggests asking what the builder does when nobody can answer the phone."},
  T13:{at:"Minute 54",who:"Grant says",t:"“Safety and compliance reporting on site is really big in Australia. Do you have day-to-day reporting? And a way for clients to request features?”"},
  T14:{at:"Minute 68",who:"Grant asks",t:"“What do you suggest the next steps are for me going to talk with that modular builder?”"},
+ T16:{at:"Minute 14",who:"Josh asks",t:"First question after introductions: what have you talked about for automation and AI, and who is deciding the path?"},
+ T17:{at:"Minute 15",who:"Andres answers",t:"He leads AI inside the firm. He lists what staff already use, the agents and apps he is building, and their visualization and design software."},
+ T18:{at:"Minute 19",who:"Josh asks",t:"“Who’s owning that, and how’s that going?” Andres says adoption takes sitting with people. Mike says the driver is cost, and the 2027 goal is one platform with guardrails first."},
+ T19:{at:"Minute 29",who:"Mike says",t:"“We don’t do any estimating, we don’t put bill of materials through. It’s actually excluded in our contracts.” He names code checking and early options instead."},
+ T20:{at:"Minute 53",who:"Mike says",t:"He sums up what he saw and names the pain: checking a drawing set against code, for example a dead-end corridor that is too long."},
+ T21:{at:"Minute 55",who:"Mike says",t:"He lays out the test: three site options from the program and the governing codes, and a drawing review against local code, to take to the practice lead."},
+ T22:{at:"Minute 58",who:"Josh asks",t:"“Would you guys be willing to supply us a use case?” Mike explains the client owns the drawings, so the firm must ask permission first."},
+ T23:{at:"Minute 63",who:"Josh says",t:"He restates the ask: an executive summary, then a workflow of exactly how the test would run."},
+ T24:{at:"Minute 71",who:"Mike says",t:"He offers a test drive and to bring in another principal who signs with him. The call ends without a date."},
+ T25:{at:"Minute 28",who:"Josh says",t:"He links site analysis and plan reading to the firm, and adds writing the full bill of materials. One minute later Mike says the firm excludes it."},
+ T26:{at:"Minute 43",who:"Brandon says",t:"Dimensions on a napkin are enough: Titan pulls the elevations and builds the building from them."},
  T15:{at:"Minute 73",who:"Grant says",t:"“I’ll have a bit of a brainstorm on how I’m going to approach it all, and get back to you.”"}
 };
 function ctxHTML(id){
@@ -500,6 +523,55 @@ const MODULES = [
   ]}
 ];
 
+/* The Meyer Design call: a real discovery call with an architecture firm. Required for staff.
+   Cleared by Josh for internal training on Dec 8, 2026. Partners never see T clips (lib/academy-clips.ts). */
+MODULES.push(
+ {id:"m8",n:"08",name:"A real discovery call",stage:"Game film, required",
+  intro:"A 74-minute discovery call with an architecture firm, cut into the eleven moments that matter. Watch what the buyer tells you, where the pitch ran ahead of the diagnosis, and how the call ended without a date.",
+  lessons:[
+   {c:"T16",note:"A clean open. Josh asks what they have discussed for automation and AI and who is deciding the path, then lets them talk.",
+    do:"Ask one open question about their initiatives and who decides, then stop talking.",
+    dont:"Tour the stack before they have told you anything."},
+   {c:"T17",note:"Andres lists what the firm already uses and what he is building himself. That list is the map of what any agent has to connect to.",
+    do:"Write down every system they name and ask which one holds the work that matters most.",
+    dont:"Compare our stack to what they use or tell them to replace it."},
+   {c:"T18",note:"Two answers to “who owns it”: Andres says adoption needs hands-on sessions, Mike says the driver is cost. Their goal for 2027 is one platform with guardrails first.",
+    do:"Ask who owns the rollout and by when. Their 2027 goal is the timeline you work back from.",
+    dont:"Assume adoption is the problem. For the person who signs, it is cost and guardrails."},
+   {c:"T25",note:"The pitch ran ahead of the diagnosis. Josh offered the full bill of materials before asking what the firm does. One minute later the buyer says estimating is excluded in their contracts.",
+    do:"Tie each example to a pain they have already named, and nothing else.",
+    dont:"Lead with a capability before you know their scope of work."},
+   {c:"T19",note:"The scope correction. Mike says plainly the firm does no estimating and wants no part of it. He names code checking, data from the documents, and early options instead.",
+    do:"Thank them, drop it, and ask which part of code review costs the team the most hours.",
+    dont:"Pitch the excluded work again in different words."},
+   {c:"T26",note:"Brandon shows that a sketch with dimensions is enough to start: the elevations and the building come from it.",
+    do:"Use it when a buyer worries their drawings are not clean or complete yet.",
+    dont:"Offer it as code review. It is for early concepts."},
+   {c:"T20",note:"The buyer names the pain in his own words: checking a drawing set against code, with a concrete example, a dead-end corridor that is too long.",
+    do:"Read their example back word for word and build the test around it.",
+    dont:"Widen the test to work they told you they rarely do."},
+   {c:"T21",note:"The buyer designs the test himself: three site options from the program and the codes, and a drawing review against local code, to take to their practice lead.",
+    do:"Write their test down as the pilot scope and ask who the practice lead is.",
+    dont:"Swap in a test of your own."},
+   {c:"T22",note:"The best objection on the call. The client owns the drawings, so the firm needs permission. Mike offers two paths: ask the client, or use a project that never went ahead.",
+    do:"Ask how client permission works, then map both paths and how results will be measured.",
+    dont:"Ask them to “send a case” before you know who owns the drawings."},
+   {c:"T23",note:"A good recap: an executive summary, then a workflow of exactly how the test would run. The buyer says it helps. No date was set.",
+    do:"Recap in one sentence, get a yes, then put a date on the calendar.",
+    dont:"Stop at the recap."},
+   {c:"T24",note:"The buyer offers a test drive and a second principal who signs with him. The call ends with “let us know.”",
+    do:"Book the map session and the second principal’s time before you hang up.",
+    dont:"Promise a summary and leave the date open."}
+  ],
+  quiz:[
+   {p:"The buyer says estimating is excluded in their contracts. Your next move?",o:["Explain takeoff anyway","Drop it and ask which part of code review costs the most hours","Send a price","Run the full stack tour"],a:1,w:"Drop it, then find the pain they will pay to fix."},
+   {p:"What pain did the buyer name on this call?",o:["Bill of materials","Checking drawings against code, and early site options","Social posting","Dispatch"],a:1,w:"Code checking on drawings and early options, in his own words."},
+   {p:"The client owns the drawings. What do you ask?",o:["How client permission works, then offer a project that never went ahead as a second path","Send us any drawing","Skip the test","Promise confidentiality and move on"],a:0,w:"Understand who owns the drawings before you ask for one."},
+   {p:"How should this call have ended?",o:["With a summary email","With the map session and the second principal on the calendar","With a price","With a login"],a:1,w:"One dated next step, booked on the call."},
+   {p:"Which check never happened on this call?",o:["Fit: revenue and headcount","The buyer’s first name","Their office address","Their screen resolution"],a:0,w:"Confirm fit: owner-led, $5M+ revenue, 50 to 500 employees."}
+  ]}
+);
+
 /* The Grant call lessons. Reference only: the Game film page reads these. Nothing here is required. */
 const GRANT_LESSONS = [
    {c:"T01",note:"The strongest framing on the Grant call. Personal AI is the phone in your pocket. Institutional AI sits on the company’s own systems, keeps every output, and learns from the whole team’s work, so the business gets faster every week.",
@@ -685,8 +757,8 @@ function renderNav(){
     items.push(`<a href="#${m.id}" ${route===m.id?'aria-current="page"':''}><span class="num">${m.n}</span><span class="t">${esc(m.name)}<small>${esc(m.stage)}</small></span><span class="st ${d?'done':''}">${d?'Done':''}</span></a>`);
   });
   items.push(`<div class="sep">Review</div>`);
-  items.push(`<a href="#film" ${route==="film"?'aria-current="page"':''}><span class="num">08</span><span class="t">Game film<small>Reference: the Grant Kennedy call</small></span><span class="st"></span></a>`);
-  items.push(`<a href="#cert" ${route==="cert"?'aria-current="page"':''}><span class="num">09</span><span class="t">Certification<small>${CERT.length} questions, pass at ${CERT_PASS}</small></span><span class="st ${S.cert&&S.cert.passed?'done':''}">${S.cert&&S.cert.passed?'Passed':''}</span></a>`);
+  items.push(`<a href="#film" ${route==="film"?'aria-current="page"':''}><span class="num">09</span><span class="t">Game film<small>Reference: the Grant Kennedy call</small></span><span class="st"></span></a>`);
+  items.push(`<a href="#cert" ${route==="cert"?'aria-current="page"':''}><span class="num">10</span><span class="t">Certification<small>${CERT.length} questions, pass at ${CERT_PASS}</small></span><span class="st ${S.cert&&S.cert.passed?'done':''}">${S.cert&&S.cert.passed?'Passed':''}</span></a>`);
   if(isAdmin) items.push(`<a href="#team" ${route==="team"?'aria-current="page"':''}><span class="num">··</span><span class="t">Team progress<small>Owner and editors only</small></span><span class="st"></span></a>`);
   $("#nav").innerHTML = items.join("");
   const p=overall(); $("#ovBar").style.width=p+"%"; $("#ovLabel").textContent="Progress "+p+"%";
@@ -700,10 +772,10 @@ function viewHome(){
   return `
   <header class="head">
     <span class="eyebrow">Echo 1 Labs · Sales Academy</span>
-    <h1>Learn the motion from Josh’s demos and talks.</h1>
-    <p>Every required lesson is cut from Josh’s whiteboard talks and product demos, including the newest set from Nov 5. You will see how to open, what to ask, and what to show. Watch each clip or read its summary, pass each module check at 80%, then take the certification. The Grant Kennedy call stays in Review as game film. It is reference only and not required.</p>
+    <h1>Learn the motion from Josh’s demos, talks and real calls.</h1>
+    <p>Required lessons come from Josh’s whiteboard talks and product demos, and from a real discovery call with an architecture firm (Module 08). You will see how to open, what to ask, what to show, and what a buyer does when the pitch runs ahead. Watch each clip or read its summary, pass each module check at 80%, then take the certification. The Grant Kennedy call stays in Review as game film. It is reference only and not required.</p>
   </header>
-  <div class="notice"><b>Internal only.</b> The game film shows both speakers in full and contain strong language. Grant has not agreed to publication. Never share this page, a clip, or a screenshot outside Echo 1 Labs. Demo clips go to prospects only after Josh approves each one.</div>
+  <div class="notice"><b>Internal only.</b> The call clips show every speaker in full and contain strong language. Grant has not agreed to publication. The architecture firm agreed to internal training use only. Never share this page, a clip, or a screenshot outside Echo 1 Labs. Demo clips go to prospects only after Josh approves each one.</div>
   <section class="block">
     <h2>The seven-stage sales motion</h2>
     <p>No stage gets skipped. Each one links to the module that trains it.</p>
