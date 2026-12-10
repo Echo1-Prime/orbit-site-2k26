@@ -22,7 +22,7 @@ import {
 import type { Role } from '../lib/academy-members.ts';
 
 test('clip ids are D##, T## or P## and nothing else', () => {
-  for (const ok of ['D01', 'T15', 'P01', 'P99']) assert.match(ok, CLIP_ID);
+  for (const ok of ['D01', 'T15', 'T16', 'T26', 'P01', 'P99']) assert.match(ok, CLIP_ID);
   for (const bad of ['', 'X01', 'D1', 'D001', 'd01', 'P01.mp4', '../D01', 'D01/../P01', 'P01\n', ' P01'])
     assert.doesNotMatch(bad, CLIP_ID);
 });
@@ -34,6 +34,10 @@ test('audience and blob path follow the id, so the two folders never mix', () =>
   assert.equal(clipAudience('P01'), 'partner');
   assert.equal(clipAudience('D01'), 'internal');
   assert.equal(clipAudience('T05'), 'internal');
+  assert.equal(clipAudience('T16'), 'internal');
+  assert.equal(clipAudience('T26'), 'internal');
+  assert.equal(clipPath('T16', A), 'academy/videos/T16.mp4');
+  assert.equal(clipPath('T26', B), 'academy/videos/T26.mp4');
   assert.equal(clipPath('P01', A), `academy/partner/${partnerKey(A)}/P01.mp4`);
   assert.equal(clipPath('D01', A), 'academy/videos/D01.mp4');
   assert.equal(clipPath('T05', B), 'academy/videos/T05.mp4');
@@ -82,13 +86,13 @@ test('personal clips and role are injected into the internal page and cannot bre
 
 test('staff see every internal clip and personal clips', () => {
   for (const role of ['owner', 'point-of-contact', 'member'] as Role[]) {
-    for (const id of ['D01', 'D02', 'D09', 'T01', 'T15', 'P01', 'P99']) assert.equal(canViewClip(role, id), true, `${role} ${id}`);
+    for (const id of ['D01', 'D02', 'D09', 'T01', 'T15', 'T16', 'T26', 'P01', 'P99']) assert.equal(canViewClip(role, id), true, `${role} ${id}`);
   }
 });
 
 test('partners see only the cleared demos and personal clips, never T clips or flagged demos', () => {
   for (const id of ['D01', 'D04', 'D05', 'D06', 'D07', 'D09', 'P01', 'P99']) assert.equal(canViewClip('partner', id), true, id);
-  for (const id of ['D02', 'D03', 'D08', 'T01', 'T09', 'T15']) assert.equal(canViewClip('partner', id), false, id);
+  for (const id of ['D02', 'D03', 'D08', 'T01', 'T09', 'T15', 'T16', 'T20', 'T26']) assert.equal(canViewClip('partner', id), false, id);
 });
 
 // Nov 5 whiteboard clips (R3): D10 to D15 are cleared for partners; the held ones (N02, N04, N05, N06, N09) were not given ids.
@@ -159,11 +163,15 @@ function loadContent() {
   const start = page.indexOf('const CLIPS = {');
   const end = page.indexOf('/* ---------- State');
   assert.ok(start > 0 && end > start, 'content block not found');
-  const src = `${page.slice(start, end)};({CLIPS,MODULES,GRANT_LESSONS,ALL_CLIPS,MATCH,CERT,GAME})`;
+  const src = `${page.slice(start, end)};({CLIPS,CTX,SUM,MODULES,GRANT_LESSONS,DEC3_LESSONS,DEC3_HEARD,ALL_CLIPS,MATCH,CERT,GAME})`;
   return runInNewContext(src) as {
-    CLIPS: Record<string, { kind: string }>;
+    CLIPS: Record<string, { t: string; len: string; kind: string; skill?: string; flag?: string }>;
+    CTX: Record<string, { at: string; who: string; t: string }>;
+    SUM: Record<string, { screen: string | null; said: string[]; asked: string[] }>;
     MODULES: { id: string; lessons: { c: string }[]; quiz: { p: string; o: string[]; a: number }[] }[];
     GRANT_LESSONS: { c: string }[];
+    DEC3_LESSONS: { c: string; note: string; do: string; dont: string }[];
+    DEC3_HEARD: string[];
     ALL_CLIPS: string[];
     MATCH: { s: string; a: string }[];
     CERT: { p: string; o: string[]; a: number }[];
@@ -210,4 +218,41 @@ test('required module copy carries no retired words, dashes or promises', () => 
   const { MODULES } = loadContent();
   const text = JSON.stringify(MODULES);
   assert.ok(!/\b(tool|agency|consultancy|AI-enhanced|founder-led|ROI|discount)\b|\u2014/i.test(text.replace(/Never discount\./g, '')), 'banned wording in module copy');
+});
+
+// Dec 3 call with an architecture and design firm: T16 to T26, reference only, like the Grant call.
+const DEC3_IDS = ['T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26'];
+
+test('the Dec 3 clips T16 to T26 are internal reference films with a lesson, a moment and a summary each', () => {
+  const { CLIPS, CTX, SUM, DEC3_LESSONS, GRANT_LESSONS, ALL_CLIPS } = loadContent();
+  assert.deepEqual([...DEC3_LESSONS.map((l) => l.c)], DEC3_IDS);
+  for (const id of DEC3_IDS) {
+    const c = CLIPS[id];
+    assert.ok(c, `${id} missing from CLIPS`);
+    assert.equal(c.kind, 'film', id);
+    assert.ok(c.skill, `${id} has no skill`);
+    assert.match(c.len, /^\d:\d{2}$/, `${id} length`);
+    assert.ok(CTX[id] && CTX[id].t, `${id} missing from CTX`);
+    assert.ok(SUM[id] && SUM[id].said.length > 0, `${id} missing from SUM`);
+    assert.ok(!ALL_CLIPS.includes(id), `${id} counted as required`);
+    assert.ok(!GRANT_LESSONS.some((l) => l.c === id), `${id} filed under the Grant call`);
+    assert.equal(clipPath(id, A), `academy/videos/${id}.mp4`);
+    assert.equal(clipAudience(id), 'internal');
+    assert.equal(canViewClip('partner', id), false, `partner sees ${id}`);
+    assert.equal(canViewClip('owner', id), true, `owner ${id}`);
+  }
+  assert.equal(CLIPS.T15.kind, 'film');
+  assert.equal(Object.keys(CLIPS).filter((c) => c.startsWith('T')).length, 25);
+});
+
+test('the Dec 3 undocumented product claims in T25 carry a review flag', () => {
+  const { CLIPS } = loadContent();
+  assert.ok(CLIPS.T25.flag && CLIPS.T25.flag.length > 20);
+});
+
+test('the Dec 3 copy names no people, vendors or firms and carries no retired words or dashes', () => {
+  const { CLIPS, CTX, SUM, DEC3_LESSONS, DEC3_HEARD } = loadContent();
+  const text = JSON.stringify([DEC3_IDS.map((id) => [CLIPS[id], CTX[id], SUM[id]]), DEC3_LESSONS, DEC3_HEARD]);
+  const banned = /\b(tool|tools|agency|consultancy|AI-enhanced|founder-led|ROI|discount|Andres|Stell|Mike|Bob|Brandon|Copilot|Revit|Veras|Chaos|ChatGPT|Gemini|OpenAI)\b|13\|7|\u2014/i;
+  assert.ok(!banned.test(text), `banned wording: ${text.match(banned)?.[0]}`);
 });
