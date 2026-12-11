@@ -157,7 +157,8 @@ test('no role, an unknown role or a bad id sees nothing', () => {
   assert.equal(canViewClip('partner', '../P01'), false);
 });
 
-// Required training is Josh's demos and talks (D clips). The Grant call (T clips) is reference only.
+// Required training is Josh's demos and talks (D clips) and the Dec 3 call (T16 to T26). The Grant call (T01 to T15) is reference only.
+const DEC3_IDS = ['T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26'];
 function loadContent() {
   const page = readFileSync(new URL('../academy-private/index.html', import.meta.url), 'utf8');
   const start = page.indexOf('const CLIPS = {');
@@ -165,7 +166,7 @@ function loadContent() {
   assert.ok(start > 0 && end > start, 'content block not found');
   const src = `${page.slice(start, end)};({CLIPS,CTX,SUM,MODULES,GRANT_LESSONS,DEC3_LESSONS,DEC3_HEARD,ALL_CLIPS,MATCH,CERT,GAME})`;
   return runInNewContext(src) as {
-    CLIPS: Record<string, { t: string; len: string; kind: string; skill?: string; flag?: string }>;
+    CLIPS: Record<string, { t: string; len: string; kind: string; skill?: string; flag?: string; req?: boolean }>;
     CTX: Record<string, { at: string; who: string; t: string }>;
     SUM: Record<string, { screen: string | null; said: string[]; asked: string[] }>;
     MODULES: { id: string; lessons: { c: string }[]; quiz: { p: string; o: string[]; a: number }[] }[];
@@ -179,18 +180,18 @@ function loadContent() {
   };
 }
 
-test('required modules use only D clips that exist, and cover D01 to D15', () => {
+test('required modules use only D clips and the Dec 3 clips, and cover D01 to D15', () => {
   const { CLIPS, MODULES, ALL_CLIPS } = loadContent();
   const lessonClips = MODULES.flatMap((m) => m.lessons.map((l) => l.c));
   for (const c of lessonClips) {
-    assert.match(c, /^D\d{2}$/, `${c} is not a D clip`);
+    assert.ok(/^D\d{2}$/.test(c) || DEC3_IDS.includes(c), `${c} is not a D clip or a Dec 3 clip`);
     assert.ok(CLIPS[c], `${c} missing from CLIPS`);
   }
   const library = ['D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09'];
   const required = new Set([...lessonClips, ...library]);
   for (const id of ['D01', ...NOV5_IDS, ...library]) assert.ok(required.has(id), `${id} is not required anywhere`);
-  assert.deepEqual([...ALL_CLIPS], Object.keys(CLIPS).filter((c) => c.startsWith('D')));
-  assert.equal(ALL_CLIPS.length, 15);
+  assert.deepEqual([...ALL_CLIPS], Object.keys(CLIPS).filter((c) => c.startsWith('D') || DEC3_IDS.includes(c)));
+  assert.equal(ALL_CLIPS.length, 26);
 });
 
 test('the Grant call clips stay in the page as reference and are never required', () => {
@@ -202,7 +203,7 @@ test('the Grant call clips stay in the page as reference and are never required'
     assert.ok(!ALL_CLIPS.includes(l.c), `${l.c} counted as required`);
   }
   const text = JSON.stringify(MODULES);
-  assert.ok(!/\bT\d{2}\b/.test(text), 'a required module mentions a T clip');
+  assert.ok(!/\bT(0\d|1[0-5])\b/.test(text), 'a required module mentions a Grant call clip');
   assert.ok(!/grant|kennedy/i.test(text), 'a required module names Grant');
 });
 
@@ -220,10 +221,7 @@ test('required module copy carries no retired words, dashes or promises', () => 
   assert.ok(!/\b(tool|agency|consultancy|AI-enhanced|founder-led|ROI|discount)\b|\u2014/i.test(text.replace(/Never discount\./g, '')), 'banned wording in module copy');
 });
 
-// Dec 3 call with an architecture and design firm: T16 to T26, reference only, like the Grant call.
-const DEC3_IDS = ['T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26'];
-
-test('the Dec 3 clips T16 to T26 are internal reference films with a lesson, a moment and a summary each', () => {
+test('the Dec 3 clips T16 to T26 are required internal films with a lesson, a moment and a summary each', () => {
   const { CLIPS, CTX, SUM, DEC3_LESSONS, GRANT_LESSONS, ALL_CLIPS } = loadContent();
   assert.deepEqual([...DEC3_LESSONS.map((l) => l.c)], DEC3_IDS);
   for (const id of DEC3_IDS) {
@@ -234,7 +232,8 @@ test('the Dec 3 clips T16 to T26 are internal reference films with a lesson, a m
     assert.match(c.len, /^\d:\d{2}$/, `${id} length`);
     assert.ok(CTX[id] && CTX[id].t, `${id} missing from CTX`);
     assert.ok(SUM[id] && SUM[id].said.length > 0, `${id} missing from SUM`);
-    assert.ok(!ALL_CLIPS.includes(id), `${id} counted as required`);
+    assert.equal(c.req, true, `${id} not marked required`);
+    assert.ok(ALL_CLIPS.includes(id), `${id} not counted as required`);
     assert.ok(!GRANT_LESSONS.some((l) => l.c === id), `${id} filed under the Grant call`);
     assert.equal(clipPath(id, A), `academy/videos/${id}.mp4`);
     assert.equal(clipAudience(id), 'internal');
@@ -243,6 +242,18 @@ test('the Dec 3 clips T16 to T26 are internal reference films with a lesson, a m
   }
   assert.equal(CLIPS.T15.kind, 'film');
   assert.equal(Object.keys(CLIPS).filter((c) => c.startsWith('T')).length, 25);
+});
+
+test('Module 08 teaches the Dec 3 call in order and has a module check', () => {
+  const { MODULES, DEC3_LESSONS } = loadContent();
+  const m8 = MODULES.find((m) => m.id === 'm8');
+  assert.ok(m8, 'Module 08 missing');
+  assert.equal(MODULES[MODULES.length - 1], m8, 'Module 08 is not the last module');
+  assert.deepEqual([...m8.lessons.map((l) => l.c)], DEC3_IDS);
+  assert.equal(m8.lessons, DEC3_LESSONS);
+  assert.ok(m8.quiz.length >= 5, 'Module 08 needs at least 5 questions');
+  const text = JSON.stringify(m8);
+  assert.ok(!/\b(he|she|his|her)\b/i.test(text), 'Module 08 copy guesses a pronoun');
 });
 
 test('the Dec 3 undocumented product claims in T25 carry a review flag', () => {

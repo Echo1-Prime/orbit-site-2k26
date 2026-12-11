@@ -243,20 +243,21 @@ const CLIPS = {
  T13:{t:"Site compliance and feature requests",len:"2:56",kind:"film",skill:"Listening"},
  T14:{t:"Next steps: collateral, access, scheduling",len:"2:17",kind:"film",skill:"Close"},
  T15:{t:"Offering pre-call coaching and homework",len:"1:19",kind:"film",skill:"Close"},
- T16:{t:"Open with what they have already discussed",len:"0:22",kind:"film",skill:"Discovery"},
- T17:{t:"How the firm uses AI today, and where agents could connect",len:"1:50",kind:"film",skill:"Discovery"},
- T18:{t:"Who owns the rollout, and what is stalling",len:"2:22",kind:"film",skill:"Discovery"},
- T19:{t:"What the firm rules out: estimating and takeoffs",len:"1:34",kind:"film",skill:"Listening"},
- T20:{t:"Code checks on drawings are the pain point",len:"1:53",kind:"film",skill:"Discovery"},
- T21:{t:"The firm outlines its own pilot",len:"1:48",kind:"film",skill:"Land and expand"},
- T22:{t:"Scoping a pilot: whose drawings, whose permission",len:"3:14",kind:"film",skill:"Pilot scoping"},
- T23:{t:"Asking for an executive summary and a workflow",len:"0:28",kind:"film",skill:"Demo strategy"},
- T24:{t:"A principal offers a test drive with their clients",len:"0:56",kind:"film",skill:"Close"},
- T25:{t:"Tying a teammate’s background to their problem",len:"0:50",kind:"film",skill:"Claims",flag:"The site, question and bill-of-materials claims in this clip are the speaker’s own and are not documented. Do not repeat them outside Echo 1 Labs."},
- T26:{t:"From a napkin sketch to a building model",len:"0:29",kind:"film",skill:"Demo strategy"}
+ T16:{t:"Open with what they have already discussed",len:"0:22",kind:"film",skill:"Discovery",req:true},
+ T17:{t:"How the firm uses AI today, and where agents could connect",len:"1:50",kind:"film",skill:"Discovery",req:true},
+ T18:{t:"Who owns the rollout, and what is stalling",len:"2:22",kind:"film",skill:"Discovery",req:true},
+ T19:{t:"What the firm rules out: estimating and takeoffs",len:"1:34",kind:"film",skill:"Listening",req:true},
+ T20:{t:"Code checks on drawings are the pain point",len:"1:53",kind:"film",skill:"Discovery",req:true},
+ T21:{t:"The firm outlines its own pilot",len:"1:48",kind:"film",skill:"Land and expand",req:true},
+ T22:{t:"Scoping a pilot: whose drawings, whose permission",len:"3:14",kind:"film",skill:"Pilot scoping",req:true},
+ T23:{t:"Asking for an executive summary and a workflow",len:"0:28",kind:"film",skill:"Demo strategy",req:true},
+ T24:{t:"A principal offers a test drive with their clients",len:"0:56",kind:"film",skill:"Close",req:true},
+ T25:{t:"Tying a teammate’s background to their problem",len:"0:50",kind:"film",skill:"Claims",flag:"The site, question and bill-of-materials claims in this clip are the speaker’s own and are not documented. Do not repeat them outside Echo 1 Labs.",req:true},
+ T26:{t:"From a napkin sketch to a building model",len:"0:29",kind:"film",skill:"Demo strategy",req:true}
 };
-/* Required clips are the D clips: Josh’s demos and presentations. The T clips are the Grant call, reference only. */
-const ALL_CLIPS = Object.keys(CLIPS).filter(c=>c[0]==="D");
+/* Required clips: the D clips (Josh’s demos and talks) and the Dec 3 call clips marked req (T16 to T26).
+   The Grant call (T01 to T15) stays reference only. */
+const ALL_CLIPS = Object.keys(CLIPS).filter(c=>c[0]==="D" || CLIPS[c].req);
 
 /* The moment: the prospect's question or the situation behind each Do and Don't */
 const CTX = {
@@ -601,7 +602,7 @@ const GRANT_LESSONS = [
     dont:"End with “when do you think you’d want to set something up?” and no date."}
 ];
 
-/* Dec 3 call with an architecture and design firm (T16 to T26). Reference only, like the Grant call. The clips are cuts, so no minutes are marked. */
+/* Dec 3 call with an architecture and design firm (T16 to T26). Required for staff as Module 08. The clips are cuts, so no minutes are marked. */
 const DEC3_LESSONS = [
    {c:"T16",note:"A clean opener: one open question about what the firm has already discussed on automation and AI, then room for the group to fill us in.",
     do:"Open with what they have already tried, then let them talk.",
@@ -644,6 +645,20 @@ const DEC3_HEARD = [
  "They asked for an executive summary and a workflow of how a review would run.",
  "A principal offered a test drive with their clients and will bring in another principal."
 ];
+
+MODULES.push(
+ {id:"m8",n:"08",name:"A real discovery call",stage:"Real call, required",
+  intro:"A first call with an architecture and design firm, cut into eleven moments. Watch what the buyer tells you, where the pitch ran ahead of the diagnosis, and how the next step was left open.",
+  lessons:DEC3_LESSONS,
+  extra:"dec3",
+  quiz:[
+   {p:"The buyer says estimating is excluded in their contracts. Your next move?",o:["Explain takeoffs anyway","Drop it and ask which part of code review costs the most hours","Send a price","Run the full stack tour"],a:1,w:"Drop it, then find the pain they will pay to fix."},
+   {p:"What pain did the buyer name on this call?",o:["Material takeoffs","Checking drawings against code, and early site options","Social posting","Dispatch"],a:1,w:"Code checks on drawings and early options, in the buyer’s own words."},
+   {p:"The client owns the drawings. What do you ask?",o:["How client permission works, then offer a project that did not move forward as a second path","Send us any drawing","Skip the test","Promise confidentiality and move on"],a:0,w:"Understand who owns the drawings before you ask for one."},
+   {p:"A principal offers a test drive. How should the call end?",o:["With a summary email later","With a dated next step and the second principal on the calendar","With a price","With a login"],a:1,w:"One dated next step, booked on the call."},
+   {p:"Which check never happened on this call?",o:["Fit: revenue and headcount","The buyer’s first name","Their office address","Their screen resolution"],a:0,w:"Confirm fit: owner-led, $5M+ revenue, 50 to 500 employees."}
+  ]}
+);
 
 const GAME = [
  {s:"Agents draft; people approve.",ok:true,w:"Approved. This is the core trust line."},
@@ -784,8 +799,8 @@ function renderNav(){
     items.push(`<a href="#${m.id}" ${route===m.id?'aria-current="page"':''}><span class="num">${m.n}</span><span class="t">${esc(m.name)}<small>${esc(m.stage)}</small></span><span class="st ${d?'done':''}">${d?'Done':''}</span></a>`);
   });
   items.push(`<div class="sep">Review</div>`);
-  items.push(`<a href="#film" ${route==="film"?'aria-current="page"':''}><span class="num">08</span><span class="t">Game film<small>Reference: the Grant Kennedy call</small></span><span class="st"></span></a>`);
-  items.push(`<a href="#cert" ${route==="cert"?'aria-current="page"':''}><span class="num">09</span><span class="t">Certification<small>${CERT.length} questions, pass at ${CERT_PASS}</small></span><span class="st ${S.cert&&S.cert.passed?'done':''}">${S.cert&&S.cert.passed?'Passed':''}</span></a>`);
+  items.push(`<a href="#film" ${route==="film"?'aria-current="page"':''}><span class="num">09</span><span class="t">Game film<small>Reference: the Grant Kennedy call</small></span><span class="st"></span></a>`);
+  items.push(`<a href="#cert" ${route==="cert"?'aria-current="page"':''}><span class="num">10</span><span class="t">Certification<small>${CERT.length} questions, pass at ${CERT_PASS}</small></span><span class="st ${S.cert&&S.cert.passed?'done':''}">${S.cert&&S.cert.passed?'Passed':''}</span></a>`);
   if(isAdmin) items.push(`<a href="#team" ${route==="team"?'aria-current="page"':''}><span class="num">··</span><span class="t">Team progress<small>Owner and editors only</small></span><span class="st"></span></a>`);
   $("#nav").innerHTML = items.join("");
   const p=overall(); $("#ovBar").style.width=p+"%"; $("#ovLabel").textContent="Progress "+p+"%";
@@ -800,9 +815,9 @@ function viewHome(){
   <header class="head">
     <span class="eyebrow">Echo 1 Labs · Sales Academy</span>
     <h1>Learn the motion from Josh’s demos and talks.</h1>
-    <p>Every required lesson is cut from Josh’s whiteboard talks and product demos, including the newest set from Nov 5. You will see how to open, what to ask, and what to show. Watch each clip or read its summary, pass each module check at 80%, then take the certification. The Grant Kennedy call stays in Review as game film. It is reference only and not required.</p>
+    <p>Every required lesson is cut from Josh’s whiteboard talks and product demos, including the newest set from Nov 5. You will see how to open, what to ask, and what to show. Watch each clip or read its summary, pass each module check at 80%, then take the certification. Module 08 is a real first call with an architecture and design firm, cut into eleven moments, and it is required. The Grant Kennedy call stays in Review as game film. It is reference only and not required.</p>
   </header>
-  <div class="notice"><b>Internal only.</b> The game film shows both speakers in full and contain strong language. Grant has not agreed to publication. Never share this page, a clip, or a screenshot outside Echo 1 Labs. Demo clips go to prospects only after Josh approves each one.</div>
+  <div class="notice"><b>Internal only.</b> The game film shows both speakers in full and contains strong language. Grant has not agreed to publication. The Dec 3 call clips in Module 08 are cleared for internal training only. Never share this page, a clip, or a screenshot outside Echo 1 Labs. Demo clips go to prospects only after Josh approves each one.</div>
   <section class="block">
     <h2>The seven-stage sales motion</h2>
     <p>No stage gets skipped. Each one links to the module that trains it.</p>
@@ -880,6 +895,7 @@ function extraHTML(m){
     <tr><td>Senior, 55 and up</td><td>Risk, legacy, exit or successor</td><td>Call first, PDF summary, a named person to call</td><td>Second meeting with successor, CFO or partner</td><td>Phone, then governance one-pager. No third email.</td></tr>
     </tbody></table></div>
     <p>Every packet: within 24 hours, the owner’s own words, one dated next step. Email: two-sentence opener, one value line, one ask, no P.S. Drafts only; a person reads and sends.</p></section>`;
+  case "dec3": return `<section class="block"><h2>What we heard</h2><ul class="tight">${DEC3_HEARD.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`;
   }
   return "";
 }
@@ -940,10 +956,6 @@ function viewFilm(){
   <section class="block"><h2>Call summary</h2><p>${esc(CALL_SUMMARY.meta)}</p>
     <div class="table"><table><thead><tr><th>Minutes</th><th>What happened</th></tr></thead><tbody>${CALL_SUMMARY.flow.map(r=>`<tr><td class="n">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
     <div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="eyebrow">What we heard</span><ul class="tight">${CALL_SUMMARY.heard.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><span class="eyebrow">What we owe Grant</span><ul class="tight">${CALL_SUMMARY.owed.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
-  </section>
-  <section class="block"><h2>Dec 3 call: an architecture and design firm</h2><p>Reference only. Nothing here is required or counts toward module progress. 11 clips from a first call with the firm’s leaders. They are cuts, so no minutes are marked.</p>
-    <div><span class="eyebrow">What we heard</span><ul class="tight">${DEC3_HEARD.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-    ${DEC3_LESSONS.map(lessonHTML).join("")}
   </section>`;
 }
 
